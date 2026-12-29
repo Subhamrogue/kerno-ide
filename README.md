@@ -1,57 +1,47 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Subhamrogue/kerno-ide/blob/main/colab_java_backend.ipynb)
+[![Live App](https://img.shields.io/badge/Live-kerno--ide.vercel.app-FB923C?style=for-the-badge)](https://kerno-ide.vercel.app)
 
-# Kerno — Online Java Compiler
+# Kerno — Colab-Powered Java & Multi-Language IDE
 
-A dark-mode online Java compiler IDE designed in Figma and ready to test on **Google Colab CPU** or **your local PC**.
+A dark-mode online **Java 21** and multi-language IDE designed in Figma and powered by your own **Google Colab CPU** or **local PC**.
 
+- **Live Website:** https://kerno-ide.vercel.app
+- **1-Click Colab Notebook:** [Open `colab_java_backend.ipynb` in Google Colab](https://colab.research.google.com/github/Subhamrogue/kerno-ide/blob/main/colab_java_backend.ipynb)
+- **Direct Download:** https://kerno-ide.vercel.app/colab_java_backend.ipynb
 - **Figma Design File:** https://www.figma.com/design/H3xIdGSwJd2pUeE8HFM34S
-  - `01 — Kerno IDE (Success Run)` (1440×900)
-  - `02 — Kerno IDE (Compile Error)` (1440×900)
-  - `03 — Colab Runtime Connector` (620×542)
-  - Reusable core components + `Kerno Tokens` variable collection
+
+## Features
+
+- Monaco Editor with multi-tab & split view, Command Palette (`Ctrl+Shift+P`), Global Search (`Ctrl+Shift+F`), themes (Obsidian Dark, Dracula, Tokyo Night, Crisp Light), snapshots, `.zip` import/export, and shareable links.
+- Connect to **Google Colab CPU** (OpenJDK 21, 6 GB+ heap, Maven JAR manager, live PTY terminal, Python, C, C++17, Node.js) via the ready-to-run notebook — now directly openable in 1 click or downloadable from the Connect modal.
+- Auto-polling 30s session health monitor (CPU/RAM/ping) + 1-click Colab Keep-Alive console snippet.
 
 ## Project Files
+
 ```text
-D:\Kerno\
-├── index.html                 # Main compiler UI (matches Figma design)
+kerno-ide/
+├── index.html                 # Main IDE UI & Connect Runtime modal
 ├── styles.css                 # Dark precision devtool styling & tokens
-├── app.js                     # Monaco editor, multi-file tabs, error parser, Colab connector
-├── colab_java_backend.ipynb   # One-click Google Colab CPU notebook (OpenJDK 21 + Cloudflared)
+├── app.js                     # Monaco editor, multi-file tabs, health polling, Colab connector
+├── icon.svg                   # Favicon / logo mark
+├── colab_java_backend.ipynb   # Ready-to-run Google Colab CPU backend (OpenJDK 21 + FastAPI + ngrok)
 ├── start_local.bat            # Double-click launcher for local Windows testing
-└── backend/
-    ├── server.py              # FastAPI compiler backend (serves UI locally + /health + /run)
-    └── requirements.txt       # Python dependencies
+├── backend/
+│   ├── server.py              # FastAPI compiler backend (/health + /run + live PTY + JAR manager)
+│   └── requirements.txt       # Python dependencies
+└── deploy/                    # Dockerfile, docker-compose.yml & vercel.json
 ```
 
-## Option A — Test on Google Colab CPU (Zero Local Setup)
-1. Go to [Google Colab](https://colab.research.google.com/) and upload **`colab_java_backend.ipynb`**.
+## Option A — Google Colab CPU (Zero Local Setup)
+
+1. Click **Open in Colab** above (or download `colab_java_backend.ipynb` from https://kerno-ide.vercel.app).
 2. Confirm **Runtime → Change runtime type → CPU**.
-3. Click **Runtime → Run all** (installs OpenJDK 21 + FastAPI + Cloudflared free tunnel).
-4. Copy the printed **Tunnel URL** (`https://xxxx.trycloudflare.com`) and **Session API Token** (`jf_live_...`).
-5. Open `index.html` in your browser → click the **status pill** in the top navbar → paste the URL & token → **Save & Connect**.
+3. Run Cells 1–4 to start OpenJDK 21 + FastAPI + tunnel (generates a fresh per-session random API token).
+4. Paste the printed **Tunnel URL** and **Session API Token** into the Connect modal on https://kerno-ide.vercel.app and click **Save & Connect**.
 
-## Option B — Test Locally on Your PC (OpenJDK 17 already installed!)
-1. Double-click **`start_local.bat`** (or run `python -m pip install -r backend/requirements.txt` then `python backend/server.py`).
+## Option B — Local PC
+
+1. Double-click `start_local.bat` (or run `python -m pip install -r backend/requirements.txt` then `python backend/server.py`).
 2. Open **http://127.0.0.1:8000** in your browser.
-3. It auto-connects to your local OpenJDK compiler with zero tunnel needed.
 
-## Tools Needed
-### Already Installed / Connected
-- **Figma MCP** — UI screens & tokens created
-- **Node.js `v26.12.1` / npm `11.20.0`**
-- **Python `3.12.10`**
-- **OpenJDK `17.0.21.1` LTS** (`java` + `javac`)
-- **Google Colab** (free CPU runtime)
-
-### Installed Automatically for Colab Testing
-- **OpenJDK 21** (`openjdk-21-jdk-headless`)
-- **FastAPI + Uvicorn + Pydantic + psutil**
-- **Cloudflared** (free HTTPS quick tunnel, no account or token required)
-
-### Needed Later for Production Hosting (Moving Off Colab)
-- **Container sandbox** (critical for untrusted public code!): **Docker + `nsjail` / gVisor**, or a self-hosted **Judge0 / Piston** engine
-- **Backend host:** VPS (Hetzner / DigitalOcean / AWS EC2) or Fly.io / Railway (since Colab sleeps when idle)
-- **Frontend host:** Vercel / Cloudflare Pages / Netlify
-- **Optional:** Supabase (saved snippets, share links, user login) & domain name
-
-> **Security Note:** Both `server.py` and the Colab notebook use lightweight pattern checks + temp directories + `-Xmx128m` + 5s timeouts, which is great for **personal testing**. Never expose them as an unauthenticated public compiler without true container/VM isolation.
+> **Security Note:** No API keys, tokens, or personal credentials are stored in this repository. Each Colab/local session generates a fresh token at runtime. Never expose an unauthenticated personal backend to untrusted public code without container/VM isolation.
