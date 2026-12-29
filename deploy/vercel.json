@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/colab_java_backend.ipynb",
+      "headers": [
+        { "key": "Content-Type", "value": "application/x-ipynb+json; charset=utf-8" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"colab_java_backend.ipynb\"" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}
